@@ -53,6 +53,7 @@ const toast = document.getElementById("toast");
 }
 /*==================================================    CREATE EXAM SESSION==================================================*/ function createExamSession() {
   const exam = {
+    started: false,
     startTime: new Date().toLocaleString(),
     endTime: "",
     submitted: false,

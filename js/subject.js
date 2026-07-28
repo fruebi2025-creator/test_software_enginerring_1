@@ -66,23 +66,34 @@ let exam = null;
     LOAD STUDENT INFORMATION
 ==================================================*/
 
+function createDefaultStudent() {
+  return {
+    fullName: "Guest",
+    email: "N/A",
+    course: "N/A",
+    phone: "",
+    studentId: "",
+  };
+}
+
 function loadStudent() {
   const savedStudent = localStorage.getItem(STUDENT_KEY);
 
   if (!savedStudent) {
-    alert("Student information was not found.");
-
-    window.location.href = "index.html";
-
-    return;
+    student = createDefaultStudent();
+    localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+  } else {
+    try {
+      student = JSON.parse(savedStudent);
+    } catch (error) {
+      console.warn("Unable to parse saved student data.", error);
+      student = createDefaultStudent();
+      localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+    }
   }
 
-  student = JSON.parse(savedStudent);
-
   candidateName.textContent = student.fullName || "N/A";
-
   candidateEmail.textContent = student.email || "N/A";
-
   candidateCourse.textContent = student.course || "N/A";
 }
 
@@ -90,18 +101,84 @@ function loadStudent() {
     LOAD EXAM INFORMATION
 ==================================================*/
 
+function createDefaultExam() {
+  return {
+    started: true,
+    startTime: new Date().toLocaleString(),
+    endTime: "",
+    submitted: false,
+    currentSubject: null,
+    remainingTime: 3600,
+    subjectTime: { html: 900, css: 900, javascript: 900, java: 900 },
+    completedSubjects: [],
+    answers: { html: {}, css: {}, javascript: {}, java: {} },
+    review: { html: [], css: [], javascript: [], java: [] },
+    currentQuestionIndex: { html: 0, css: 0, javascript: 0, java: 0 },
+    score: {},
+    result: {},
+    correctReview: [],
+  };
+}
+
+function ensureExamState() {
+  if (!exam || typeof exam !== "object") {
+    exam = createDefaultExam();
+  }
+
+  exam.started = exam.started !== false;
+  exam.submitted = Boolean(exam.submitted);
+  exam.currentSubject = exam.currentSubject || null;
+  exam.remainingTime =
+    typeof exam.remainingTime === "number" && exam.remainingTime >= 0
+      ? exam.remainingTime
+      : 3600;
+  exam.completedSubjects = Array.isArray(exam.completedSubjects)
+    ? exam.completedSubjects
+    : [];
+  exam.subjectTime =
+    exam.subjectTime && typeof exam.subjectTime === "object"
+      ? exam.subjectTime
+      : { html: 900, css: 900, javascript: 900, java: 900 };
+  exam.answers =
+    exam.answers && typeof exam.answers === "object"
+      ? exam.answers
+      : { html: {}, css: {}, javascript: {}, java: {} };
+  exam.review =
+    exam.review && typeof exam.review === "object"
+      ? exam.review
+      : { html: [], css: [], javascript: [], java: [] };
+  exam.currentQuestionIndex =
+    exam.currentQuestionIndex && typeof exam.currentQuestionIndex === "object"
+      ? exam.currentQuestionIndex
+      : { html: 0, css: 0, javascript: 0, java: 0 };
+  exam.score = exam.score && typeof exam.score === "object" ? exam.score : {};
+  exam.result =
+    exam.result && typeof exam.result === "object" ? exam.result : {};
+  exam.correctReview = Array.isArray(exam.correctReview)
+    ? exam.correctReview
+    : [];
+
+  localStorage.setItem(EXAM_KEY, JSON.stringify(exam));
+}
+
 function loadExam() {
   const savedExam = localStorage.getItem(EXAM_KEY);
 
   if (!savedExam) {
-    alert("Exam session was not found.");
-
-    window.location.href = "index.html";
-
+    exam = createDefaultExam();
+    localStorage.setItem(EXAM_KEY, JSON.stringify(exam));
     return;
   }
 
-  exam = JSON.parse(savedExam);
+  try {
+    const parsedExam = JSON.parse(savedExam);
+    exam = parsedExam && typeof parsedExam === "object" ? parsedExam : null;
+  } catch (error) {
+    console.warn("Unable to parse saved exam data.", error);
+    exam = null;
+  }
+
+  ensureExamState();
 }
 
 /*==================================================
@@ -141,6 +218,7 @@ function formatTime(seconds) {
 ==================================================*/
 
 function updateTimerDisplay() {
+  ensureExamState();
   overallTimer.textContent = formatTime(exam.remainingTime);
 }
 
@@ -149,6 +227,7 @@ function updateTimerDisplay() {
 ==================================================*/
 
 function updateProgress() {
+  ensureExamState();
   const completed = exam.completedSubjects.length;
 
   const percentage = (completed / 4) * 100;
@@ -217,6 +296,8 @@ function updateSingleSubject(
 
   button,
 ) {
+  ensureExamState();
+
   card.classList.remove(
     "completed",
 
@@ -610,6 +691,8 @@ function calculateGrade(score) {
 ==================================================*/
 
 function submitExam(autoSubmit = false) {
+  ensureExamState();
+
   let proceed = true;
 
   if (!autoSubmit) {
@@ -654,6 +737,8 @@ submitButton.addEventListener(
 ==================================================*/
 
 function autoSubmitIfExpired() {
+  ensureExamState();
+
   if (exam.remainingTime <= 0) {
     alert(
       "Time is up.\n\nYour examination will now be submitted automatically.",
@@ -668,6 +753,7 @@ function autoSubmitIfExpired() {
 ==================================================*/
 
 setInterval(function () {
+  ensureExamState();
   if (!exam.submitted) {
     autoSubmitIfExpired();
   }
@@ -697,6 +783,7 @@ window.addEventListener(
   "beforeunload",
 
   function (e) {
+    ensureExamState();
     if (!exam.submitted) {
       e.preventDefault();
 

@@ -40,7 +40,22 @@ const message = document.getElementById("instructionMessage");
 /*=========================================    START EXAMINATION=========================================*/ continueBtn.addEventListener(
   "click",
   () => {
-    const exam = JSON.parse(localStorage.getItem("ohcdt_exam"));
+    const storedExam = localStorage.getItem("ohcdt_exam");
+
+    if (!storedExam) {
+      alert("Exam session is missing. Please register again.");
+      window.location.href = "index.html";
+      return;
+    }
+
+    const exam = JSON.parse(storedExam);
+
+    if (!exam || typeof exam !== "object") {
+      alert("Exam session is invalid. Please register again.");
+      window.location.href = "index.html";
+      return;
+    }
+
     exam.started = true;
     exam.startTime = new Date().toLocaleString();
     localStorage.setItem("ohcdt_exam", JSON.stringify(exam));

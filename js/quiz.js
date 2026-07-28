@@ -138,14 +138,26 @@ function loadStudent() {
   const saved = localStorage.getItem(STUDENT_KEY);
 
   if (!saved) {
-    alert("Student information not found.");
+    student = {
+      fullName: "Guest",
+      email: "guest@example.com",
+      course: "N/A",
+    };
 
-    window.location.href = "index.html";
+    localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+  } else {
+    try {
+      student = JSON.parse(saved);
+    } catch (error) {
+      student = {
+        fullName: "Guest",
+        email: "guest@example.com",
+        course: "N/A",
+      };
 
-    return false;
+      localStorage.setItem(STUDENT_KEY, JSON.stringify(student));
+    }
   }
-
-  student = JSON.parse(saved);
 
   candidateName.textContent = student.fullName || "N/A";
 
@@ -160,52 +172,123 @@ function loadStudent() {
     LOAD EXAM
 ==================================================*/
 
+function normalizeSubject(subject) {
+  if (!subject) {
+    return "";
+  }
+
+  const normalized = String(subject).toLowerCase().trim();
+
+  const mapping = {
+    html: "html",
+    css: "css",
+    javascript: "javascript",
+    java: "java",
+  };
+
+  return mapping[normalized] || normalized;
+}
+
 function loadExam() {
   const saved = localStorage.getItem(EXAM_KEY);
 
   if (!saved) {
-    alert("Exam session not found.");
+    exam = {
+      started: true,
+      startTime: new Date().toLocaleString(),
+      endTime: "",
+      submitted: false,
+      currentSubject: "html",
+      remainingTime: 3600,
+      subjectTime: { html: 900, css: 900, javascript: 900, java: 900 },
+      completedSubjects: [],
+      answers: { html: {}, css: {}, javascript: {}, java: {} },
+      review: { html: [], css: [], javascript: [], java: [] },
+      questionOrder: { html: [], css: [], javascript: [], java: [] },
+      currentQuestionIndex: { html: 0, css: 0, javascript: 0, java: 0 },
+      score: {},
+      result: {},
+      correctReview: [],
+    };
 
-    window.location.href = "index.html";
+    localStorage.setItem(EXAM_KEY, JSON.stringify(exam));
+  } else {
+    try {
+      exam = JSON.parse(saved);
+    } catch (error) {
+      exam = null;
+    }
 
-    return false;
+    if (!exam || typeof exam !== "object") {
+      exam = {
+        started: true,
+        startTime: new Date().toLocaleString(),
+        endTime: "",
+        submitted: false,
+        currentSubject: "html",
+        remainingTime: 3600,
+        subjectTime: { html: 900, css: 900, javascript: 900, java: 900 },
+        completedSubjects: [],
+        answers: { html: {}, css: {}, javascript: {}, java: {} },
+        review: { html: [], css: [], javascript: [], java: [] },
+        questionOrder: { html: [], css: [], javascript: [], java: [] },
+        currentQuestionIndex: { html: 0, css: 0, javascript: 0, java: 0 },
+        score: {},
+        result: {},
+        correctReview: [],
+      };
+
+      localStorage.setItem(EXAM_KEY, JSON.stringify(exam));
+    }
   }
 
-  exam = JSON.parse(saved);
-
-  currentSubject = exam.currentSubject;
-
-  if (!currentSubject) {
-    alert("Please select a subject first.");
-
-    window.location.href = "subject.html";
-
-    return false;
-  }
+  currentSubject = normalizeSubject(exam.currentSubject || "html");
 
   currentSubjectLabel.textContent = currentSubject.toUpperCase();
 
-  if (!exam.answers) {
-    exam.answers = {};
-  }
+  exam.answers =
+    exam.answers && typeof exam.answers === "object"
+      ? exam.answers
+      : { html: {}, css: {}, javascript: {}, java: {} };
+
+  exam.review =
+    exam.review && typeof exam.review === "object"
+      ? exam.review
+      : { html: [], css: [], javascript: [], java: [] };
+
+  exam.currentQuestionIndex =
+    exam.currentQuestionIndex && typeof exam.currentQuestionIndex === "object"
+      ? exam.currentQuestionIndex
+      : { html: 0, css: 0, javascript: 0, java: 0 };
+
+  exam.completedSubjects = Array.isArray(exam.completedSubjects)
+    ? exam.completedSubjects
+    : [];
+
+  exam.questionOrder =
+    exam.questionOrder && typeof exam.questionOrder === "object"
+      ? exam.questionOrder
+      : { html: [], css: [], javascript: [], java: [] };
 
   if (!exam.answers[currentSubject]) {
     exam.answers[currentSubject] = {};
-  }
-
-  if (!exam.review) {
-    exam.review = {};
   }
 
   if (!exam.review[currentSubject]) {
     exam.review[currentSubject] = [];
   }
 
-  if (!exam.currentQuestionIndex) {
-    exam.currentQuestionIndex = {};
+  if (!exam.questionOrder[currentSubject]) {
+    exam.questionOrder[currentSubject] = [];
+  }
+
+  if (typeof exam.currentQuestionIndex[currentSubject] !== "number") {
+    exam.currentQuestionIndex[currentSubject] = 0;
   }
 
   currentQuestionIndex = exam.currentQuestionIndex[currentSubject] || 0;
+
+  saveExam();
 
   return true;
 }
@@ -227,7 +310,9 @@ function saveExam() {
 ==================================================*/
 
 function showLoading() {
-  loadingOverlay.style.display = "flex";
+  if (loadingOverlay) {
+    loadingOverlay.style.display = "flex";
+  }
 }
 
 /*==================================================
@@ -235,7 +320,9 @@ function showLoading() {
 ==================================================*/
 
 function hideLoading() {
-  loadingOverlay.style.display = "none";
+  if (loadingOverlay) {
+    loadingOverlay.style.display = "none";
+  }
 }
 
 /*==================================================
@@ -256,20 +343,21 @@ function showToast(message) {
     INITIALIZE APPLICATION
 ==================================================*/
 
-function initializeQuiz() {
-  showLoading();
-
+async function initializeQuiz() {
   const studentLoaded = loadStudent();
-
   const examLoaded = loadExam();
 
   if (!studentLoaded || !examLoaded) {
+    hideLoading();
     return;
   }
 
-  console.log("Student Loaded:", student);
-
-  console.log("Exam Loaded:", exam);
+  try {
+    await loadQuestions();
+  } catch (error) {
+    console.error(error);
+    hideLoading();
+  }
 }
 
 /*==================================================
@@ -279,7 +367,9 @@ function initializeQuiz() {
 window.addEventListener(
   "load",
 
-  initializeQuiz,
+  function () {
+    initializeQuiz();
+  },
 );
 
 console.log("quiz.js Part 1A Loaded Successfully.");
@@ -306,16 +396,33 @@ console.log("quiz.js Part 1A Loaded Successfully.");
 
 async function loadQuestions() {
   try {
-    const response = await fetch("data/question.json");
+    const candidates = [
+      "data/question.json",
+      "./data/question.json",
+      "../data/question.json",
+    ];
+    let response = null;
+    let lastError = null;
 
-    if (!response.ok) {
-      throw new Error("Unable to load question.json");
+    for (const url of candidates) {
+      try {
+        response = await fetch(url);
+        if (response.ok) {
+          break;
+        }
+        lastError = new Error(`Unable to load ${url}`);
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    if (!response || !response.ok) {
+      throw lastError || new Error("Unable to load question.json");
     }
 
     questionData = await response.json();
 
     validateQuestionData();
-
     prepareCurrentSubject();
   } catch (error) {
     console.error(error);
@@ -351,20 +458,22 @@ function validateQuestionData() {
 ==================================================*/
 
 function prepareCurrentSubject() {
-  currentQuestions = [...questionData[currentSubject]];
+  const subjectKey = normalizeSubject(currentSubject);
+  const subjectQuestions = questionData[subjectKey];
+
+  if (!Array.isArray(subjectQuestions)) {
+    throw new Error(`No questions found for subject: ${subjectKey}`);
+  }
+
+  currentSubject = subjectKey;
+  currentQuestions = subjectQuestions.map((question) => ({ ...question }));
 
   shuffleQuestions(currentQuestions);
-
   restoreSavedOrder();
-
   generateNavigator();
-
   displayQuestion();
-
   updateProgressDisplay();
-
   updateSubjectStatusDisplay();
-
   hideLoading();
 }
 
@@ -451,18 +560,6 @@ function updateSubjectStatusDisplay() {
       ? "In Progress"
       : "Not Started";
 }
-
-/*==================================================
-    START LOADING QUESTIONS
-==================================================*/
-
-window.addEventListener(
-  "load",
-
-  function () {
-    loadQuestions();
-  },
-);
 
 console.log("quiz.js Part 1B Loaded Successfully.");
 /*==================================================

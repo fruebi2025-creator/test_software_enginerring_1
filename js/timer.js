@@ -20,7 +20,7 @@ const TIMER_TICK_MS = 1000;
 const SUBJECTS = ["html", "css", "javascript", "java"];
 
 let timerInterval = null;
-let exam = null;
+let timerExam = null;
 let overallTimerElement = null;
 let subjectTimerElement = null;
 
@@ -61,7 +61,13 @@ function loadExamSession() {
   const storedExam = typeof getExam === "function" ? getExam() : null;
 
   if (!storedExam) {
-    safeRedirect("index.html");
+    if (typeof createExamSession === "function") {
+      const createdExam = createExamSession();
+      if (createdExam) {
+        return createdExam;
+      }
+    }
+
     return null;
   }
 
@@ -177,18 +183,18 @@ function formatMinutes(seconds) {
 ==================================================*/
 
 function updateTimerDisplays() {
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
   if (overallTimerElement) {
-    overallTimerElement.textContent = formatTime(exam.remainingTime);
+    overallTimerElement.textContent = formatTime(timerExam.remainingTime);
   }
 
   if (subjectTimerElement) {
     const subjectSeconds =
-      exam.currentSubject && exam.subjectTime
-        ? Number(exam.subjectTime[exam.currentSubject]) || 0
+      timerExam.currentSubject && timerExam.subjectTime
+        ? Number(timerExam.subjectTime[timerExam.currentSubject]) || 0
         : 0;
 
     subjectTimerElement.textContent = formatMinutes(subjectSeconds);
@@ -220,15 +226,15 @@ function updateSingleTimer(element, seconds) {
 }
 
 function updateTimerColors() {
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
-  updateSingleTimer(overallTimerElement, exam.remainingTime);
+  updateSingleTimer(overallTimerElement, timerExam.remainingTime);
 
   const subjectSeconds =
-    exam.currentSubject && exam.subjectTime
-      ? Number(exam.subjectTime[exam.currentSubject]) || 0
+    timerExam.currentSubject && timerExam.subjectTime
+      ? Number(timerExam.subjectTime[timerExam.currentSubject]) || 0
       : 0;
 
   updateSingleTimer(subjectTimerElement, subjectSeconds);
@@ -241,7 +247,7 @@ function updateTimerColors() {
 function startTimers() {
   stopTimers();
 
-  if (!exam || isExamSubmitted(exam)) {
+  if (!timerExam || isExamSubmitted(timerExam)) {
     return;
   }
 
@@ -256,38 +262,38 @@ function stopTimers() {
 }
 
 function saveTimerState() {
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
-  saveExamSession(exam);
+  saveExamSession(timerExam);
 }
 
 function tick() {
-  exam = loadExamSession();
+  timerExam = loadExamSession();
 
-  if (!exam) {
+  if (!timerExam) {
     stopTimers();
     return;
   }
 
-  if (isExamSubmitted(exam)) {
+  if (isExamSubmitted(timerExam)) {
     stopTimers();
     safeRedirect("summary.html");
     return;
   }
 
-  if (exam.remainingTime > 0) {
-    exam.remainingTime -= 1;
+  if (timerExam.remainingTime > 0) {
+    timerExam.remainingTime -= 1;
   }
 
   if (
-    exam.currentSubject &&
-    exam.subjectTime &&
-    typeof exam.subjectTime[exam.currentSubject] === "number" &&
-    exam.subjectTime[exam.currentSubject] > 0
+    timerExam.currentSubject &&
+    timerExam.subjectTime &&
+    typeof timerExam.subjectTime[timerExam.currentSubject] === "number" &&
+    timerExam.subjectTime[timerExam.currentSubject] > 0
   ) {
-    exam.subjectTime[exam.currentSubject] -= 1;
+    timerExam.subjectTime[timerExam.currentSubject] -= 1;
   }
 
   saveTimerState();
@@ -297,33 +303,33 @@ function tick() {
 }
 
 function checkTimers() {
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
-  if (exam.remainingTime <= 0) {
+  if (timerExam.remainingTime <= 0) {
     handleOverallTimeout();
     return;
   }
 
   if (
-    exam.currentSubject &&
-    exam.subjectTime &&
-    typeof exam.subjectTime[exam.currentSubject] === "number" &&
-    exam.subjectTime[exam.currentSubject] <= 0
+    timerExam.currentSubject &&
+    timerExam.subjectTime &&
+    typeof timerExam.subjectTime[timerExam.currentSubject] === "number" &&
+    timerExam.subjectTime[timerExam.currentSubject] <= 0
   ) {
     handleSubjectTimeout();
   }
 }
 
 function handleOverallTimeout() {
-  if (!exam || isExamSubmitted(exam)) {
+  if (!timerExam || isExamSubmitted(timerExam)) {
     return;
   }
 
   stopTimers();
 
-  exam.remainingTime = 0;
+  timerExam.remainingTime = 0;
   saveTimerState();
 
   safeShowToast("Overall examination time expired.");
@@ -331,14 +337,14 @@ function handleOverallTimeout() {
 }
 
 function handleSubjectTimeout() {
-  if (!exam || !exam.currentSubject) {
+  if (!timerExam || !timerExam.currentSubject) {
     return;
   }
 
   stopTimers();
 
-  const expiredSubject = exam.currentSubject;
-  exam.subjectTime[expiredSubject] = 0;
+  const expiredSubject = timerExam.currentSubject;
+  timerExam.subjectTime[expiredSubject] = 0;
   saveTimerState();
 
   safeShowToast(expiredSubject.toUpperCase() + " time completed.");
@@ -347,31 +353,31 @@ function handleSubjectTimeout() {
 }
 
 function completeCurrentSubject() {
-  if (!exam || !exam.currentSubject) {
+  if (!timerExam || !timerExam.currentSubject) {
     return;
   }
 
-  const subject = exam.currentSubject;
-  exam.completedSubjects = ensureArray(exam.completedSubjects);
+  const subject = timerExam.currentSubject;
+  timerExam.completedSubjects = ensureArray(timerExam.completedSubjects);
 
-  if (!exam.completedSubjects.includes(subject)) {
-    exam.completedSubjects.push(subject);
+  if (!timerExam.completedSubjects.includes(subject)) {
+    timerExam.completedSubjects.push(subject);
   }
 
-  exam.currentSubject = null;
+  timerExam.currentSubject = null;
   saveTimerState();
 }
 
 function moveToNextSubject() {
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
-  const nextSubject = findNextUnfinishedSubject(exam);
+  const nextSubject = findNextUnfinishedSubject(timerExam);
 
   if (nextSubject) {
-    exam.currentSubject = nextSubject;
-    ensureSubjectTimeMap(exam);
+    timerExam.currentSubject = nextSubject;
+    ensureSubjectTimeMap(timerExam);
     saveTimerState();
 
     safeShowToast("Loading " + nextSubject.toUpperCase() + "...");
@@ -386,7 +392,7 @@ function moveToNextSubject() {
 }
 
 function submitExamination() {
-  if (!exam || isExamSubmitted(exam)) {
+  if (!timerExam || isExamSubmitted(timerExam)) {
     return;
   }
 
@@ -395,8 +401,8 @@ function submitExamination() {
     return;
   }
 
-  exam.submitted = true;
-  exam.endTime = new Date().toLocaleString();
+  timerExam.submitted = true;
+  timerExam.endTime = new Date().toLocaleString();
   saveTimerState();
 
   window.setTimeout(() => {
@@ -409,13 +415,13 @@ function submitExamination() {
 ==================================================*/
 
 function initializeTimers() {
-  exam = loadExamSession();
+  timerExam = loadExamSession();
 
-  if (!exam) {
+  if (!timerExam) {
     return;
   }
 
-  if (isExamSubmitted(exam)) {
+  if (isExamSubmitted(timerExam)) {
     safeRedirect("summary.html");
     return;
   }
@@ -423,7 +429,7 @@ function initializeTimers() {
   overallTimerElement = getTimerElement("overallTimer");
   subjectTimerElement = getTimerElement("subjectTimer");
 
-  ensureExamDefaults(exam);
+  ensureExamDefaults(timerExam);
   saveTimerState();
 
   updateTimerDisplays();
