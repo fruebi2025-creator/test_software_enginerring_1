@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OHCDT Programming Test | Results</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--==========================================        HEADER    ===========================================-->
+      <header class="page-header">
+        <img src="assets/logo.png" alt="OHCDT Logo" class="logo" />
+        <div>
+          <h1>OHCDT Programming Test</h1>
+          <p>Examination Summary</p>
+        </div>
+      </header>
+      <!--==========================================        STUDENT INFORMATION    ===========================================-->
+      <section class="card">
+        <h2>Student Information</h2>
+        <table class="summary-table">
+          <tr>
+            <th>Full Name</th>
+            <td id="studentName">-</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td id="studentEmail">-</td>
+          </tr>
+          <tr>
+            <th>Course</th>
+            <td id="studentCourse">-</td>
+          </tr>
+          <tr>
+            <th>Start Time</th>
+            <td id="startTime">-</td>
+          </tr>
+          <tr>
+            <th>End Time</th>
+            <td id="endTime">-</td>
+          </tr>
+          <tr>
+            <th>Duration</th>
+            <td id="duration">-</td>
+          </tr>
+        </table>
+      </section>
+      <!--==========================================        SUBJECT PERFORMANCE    ===========================================-->
+      <section class="card">
+        <h2>Subject Performance</h2>
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Correct</th>
+              <th>Total</th>
+              <th>Percentage</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="subjectResultBody"></tbody>
+        </table>
+      </section>
+      <!--==========================================        OVERALL RESULT    ===========================================-->
+      <section class="card">
+        <h2>Overall Result</h2>
+        <div class="result-grid">
+          <div class="result-box">
+            <h3>Total Correct</h3>
+            <p id="totalCorrect">0</p>
+          </div>
+          <div class="result-box">
+            <h3>Total Questions</h3>
+            <p id="totalQuestions">120</p>
+          </div>
+          <div class="result-box">
+            <h3>Percentage</h3>
+            <p id="overallPercentage">0%</p>
+          </div>
+          <div class="result-box">
+            <h3>Grade</h3>
+            <p id="overallGrade">F</p>
+          </div>
+        </div>
+      </section>
+      <!--==========================================        CORRECT ANSWERS REVIEW    ===========================================-->
+      <section class="card">
+        <h2>Correctly Answered Questions</h2>
+        <p>Only questions answered correctly are displayed below.</p>
+        <div id="correctAnswerContainer"></div>
+      </section>
+      <!--==========================================        ACTION BUTTONS    ===========================================-->
+      <section class="card">
+        <div class="navigation">
+          <button id="printBtn">
+            <i class="fa-solid fa-print"></i> Print Result
+          </button>
+          <button id="downloadBtn">
+            <i class="fa-solid fa-download"></i> Download Result
+          </button>
+          <button id="restartBtn">
+            <i class="fa-solid fa-rotate-right"></i> New Test
+          </button>
+        </div>
+      </section>
+      <!--==========================================        FOOTER    ===========================================-->
+      <footer><p>© 2026 OHCDT Programming Test</p></footer>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/summary.js"></script>
+  </body>
+</html>

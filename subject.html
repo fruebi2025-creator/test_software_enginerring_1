@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OHCDT Programming Test | Subject Selection</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!--=====================================        HEADER    ======================================-->
+      <header>
+        <img src="OHCDT.png" class="logo" alt="OHCDT Logo" />
+        <h1>OHCDT Programming Test</h1>
+        <p class="subtitle">Subject Selection</p>
+      </header>
+      <!--=====================================        CANDIDATE DETAILS    ======================================-->
+      <section class="card">
+        <h2>Candidate Information</h2>
+        <div class="info-grid">
+          <div>
+            <strong>Name</strong>
+            <p id="candidateName">Loading...</p>
+          </div>
+          <div>
+            <strong>Email</strong>
+            <p id="candidateEmail">Loading...</p>
+          </div>
+          <div>
+            <strong>Course</strong>
+            <p id="candidateCourse">Loading...</p>
+          </div>
+        </div>
+      </section>
+      <!--=====================================        EXAM TIMER    ======================================-->
+      <section class="card">
+        <div class="timer">
+          Remaining Time <br />
+          <span id="overallTimer"> 01:00:00 </span>
+        </div>
+      </section>
+      <!--=====================================        EXAM PROGRESS    ======================================-->
+      <section class="card">
+        <h2>Examination Progress</h2>
+        <div class="progress">
+          <div class="progress-bar" id="overallProgress"></div>
+        </div>
+        <p id="progressText">0 of 4 Subjects Completed</p>
+      </section>
+      <!--=====================================        SUBJECT CARDS    ======================================-->
+      <section>
+        <div class="subject-grid">
+          <!-- HTML -->
+          <div class="subject-card" id="htmlCard">
+            <i class="fa-brands fa-html5 fa-4x"></i>
+            <h2>HTML</h2>
+            <p>30 Questions</p>
+            <p>15 Minutes</p>
+            <p>Status: <span id="htmlStatus"> Not Started </span></p>
+            <button id="startHTML">Start HTML</button>
+          </div>
+          <!-- CSS -->
+          <div class="subject-card" id="cssCard">
+            <i class="fa-brands fa-css3-alt fa-4x"></i>
+            <h2>CSS</h2>
+            <p>30 Questions</p>
+            <p>15 Minutes</p>
+            <p>Status: <span id="cssStatus"> Not Started </span></p>
+            <button id="startCSS">Start CSS</button>
+          </div>
+          <!-- JavaScript -->
+          <div class="subject-card" id="javascriptCard">
+            <i class="fa-brands fa-js fa-4x"></i>
+            <h2>JavaScript</h2>
+            <p>30 Questions</p>
+            <p>15 Minutes</p>
+            <p>Status: <span id="javascriptStatus"> Not Started </span></p>
+            <button id="startJavaScript">Start JavaScript</button>
+          </div>
+          <!-- JAVA -->
+          <div class="subject-card" id="javaCard">
+            <i class="fa-brands fa-java fa-4x"></i>
+            <h2>Java</h2>
+            <p>30 Questions</p>
+            <p>15 Minutes</p>
+            <p>Status: <span id="javaStatus"> Not Started </span></p>
+            <button id="startJava">Start Java</button>
+          </div>
+        </div>
+      </section>
+      <!--=====================================        INFORMATION PANEL    ======================================-->
+      <section class="card">
+        <h2>Instructions</h2>
+        <ul>
+          <li>You may start with any subject.</li>
+          <li>Once a subject is completed, it cannot be retaken.</li>
+          <li>Your answers are automatically saved.</li>
+          <li>Questions may be answered in any order.</li>
+          <li>The examination ends automatically after 60 minutes.</li>
+          <li>Each subject contains 30 questions.</li>
+        </ul>
+      </section>
+      <!--=====================================        EXIT    ======================================-->
+      <section class="card">
+        <button id="submitExam" class="danger">Submit Examination</button>
+      </section>
+    </div>
+    <script src="js/timer.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/subject.js"></script>
+  </body>
+</html>

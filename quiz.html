@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>OHCDT Programming Test | Quiz</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/quiz.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!--==========================================
+        HEADER
+    ===========================================-->
+
+      <header>
+        <img src="assets/logo.png" alt="OHCDT Logo" class="logo" />
+
+        <h1>OHCDT Programming Test</h1>
+
+        <p class="subtitle">Computer Based Examination</p>
+      </header>
+
+      <!--==========================================
+        CANDIDATE INFORMATION
+    ===========================================-->
+
+      <section class="card">
+        <div class="candidate-info">
+          <div>
+            <strong>Name</strong>
+
+            <p id="candidateName">Loading...</p>
+          </div>
+
+          <div>
+            <strong>Email</strong>
+
+            <p id="candidateEmail">Loading...</p>
+          </div>
+
+          <div>
+            <strong>Course</strong>
+
+            <p id="candidateCourse">Loading...</p>
+          </div>
+
+          <div>
+            <strong>Current Subject</strong>
+
+            <p id="currentSubject">HTML</p>
+          </div>
+        </div>
+      </section>
+
+      <!--==========================================
+        TIMERS
+    ===========================================-->
+      <section class="timer-container">
+        <div class="timer-box">
+          <div class="timer-title">
+            Overall Time
+          </div>
+        <div
+            class="timer green"
+            id="overallTimer">
+            01:00:00
+        </div>
+    </div>
+    <div class="timer-box">
+        <div class="timer-title">
+            Subject Time
+        </div>
+        <div
+            class="timer green"
+            id="subjectTimer">
+            15:00
+        </div>
+    </div>
+</section>
+
+      <!--==========================================
+        PROGRESS
+    ===========================================-->
+
+      <section class="card">
+        <h2>Examination Progress</h2>
+
+        <div class="progress">
+          <div class="progress-bar" id="overallProgress"></div>
+        </div>
+
+        <p id="progressText">0% Completed</p>
+
+        <br />
+
+        <h2>Subject Progress</h2>
+
+        <div class="progress">
+          <div class="progress-bar" id="subjectProgress"></div>
+        </div>
+
+        <p id="subjectProgressText">Question 1 of 30</p>
+      </section>
+
+      <!--==========================================
+        SUBJECT STATUS
+    ===========================================-->
+
+      <section class="card">
+        <h2>Subject Status</h2>
+
+        <div class="subject-status-grid">
+          <div class="status-box">
+            <h3>HTML</h3>
+
+            <span id="htmlStatus"> Not Started </span>
+          </div>
+
+          <div class="status-box">
+            <h3>CSS</h3>
+
+            <span id="cssStatus"> Not Started </span>
+          </div>
+
+          <div class="status-box">
+            <h3>JavaScript</h3>
+
+            <span id="javascriptStatus"> Not Started </span>
+          </div>
+
+          <div class="status-box">
+            <h3>Java</h3>
+
+            <span id="javaStatus"> Not Started </span>
+          </div>
+        </div>
+      </section>
+
+      <!--==========================================
+        QUESTION HEADER
+    ===========================================-->
+
+      <section class="card">
+        <div class="question-header">
+          <h2 id="questionNumber">Question 1 of 30</h2>
+
+          <span id="questionId"> ID: 1 </span>
+        </div>
+      </section>
+
+      <!--==========================================
+        QUESTION AREA
+        (Part 2 continues here)
+    ===========================================-->
+      <!--==========================================
+        QUESTION DISPLAY
+    ===========================================-->
+
+      <section class="card question-card">
+        <div class="question-container">
+          <h3 id="questionText">Loading question...</h3>
+        </div>
+      </section>
+
+      <!--==========================================
+        ANSWER OPTIONS
+    ===========================================-->
+
+      <section class="card">
+        <div class="options" id="optionsContainer">
+          <!-- OPTION A -->
+
+          <label class="option">
+            <input type="radio" name="answer" value="A" id="optionA" />
+
+            <span class="option-letter"> A </span>
+
+            <span id="optionAText"> Option A </span>
+          </label>
+
+          <!-- OPTION B -->
+
+          <label class="option">
+            <input type="radio" name="answer" value="B" id="optionB" />
+
+            <span class="option-letter"> B </span>
+
+            <span id="optionBText"> Option B </span>
+          </label>
+
+          <!-- OPTION C -->
+
+          <label class="option">
+            <input type="radio" name="answer" value="C" id="optionC" />
+
+            <span class="option-letter"> C </span>
+
+            <span id="optionCText"> Option C </span>
+          </label>
+
+          <!-- OPTION D -->
+
+          <label class="option">
+            <input type="radio" name="answer" value="D" id="optionD" />
+
+            <span class="option-letter"> D </span>
+
+            <span id="optionDText"> Option D </span>
+          </label>
+        </div>
+      </section>
+
+      <!--==========================================
+        QUESTION ACTION BUTTONS
+    ===========================================-->
+
+      <section class="card">
+        <div class="navigation">
+          <button id="previousBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Previous
+          </button>
+
+          <button id="saveBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Answer
+          </button>
+
+          <button id="clearBtn">
+            <i class="fa-solid fa-eraser"></i>
+
+            Clear Answer
+          </button>
+
+          <button id="reviewBtn">
+            <i class="fa-solid fa-bookmark"></i>
+
+            Mark for Review
+          </button>
+
+          <button id="nextBtn">
+            Next
+
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!--==========================================
+        QUESTION INFORMATION
+    ===========================================-->
+
+      <section class="card">
+        <div class="info-grid">
+          <div>
+            <strong> Selected Answer </strong>
+
+            <p id="selectedAnswer">None</p>
+          </div>
+
+          <div>
+            <strong> Review Status </strong>
+
+            <p id="reviewStatus">No</p>
+          </div>
+
+          <div>
+            <strong> Answer Saved </strong>
+
+            <p id="saveStatus">No</p>
+          </div>
+
+          <div>
+            <strong> Remaining Questions </strong>
+
+            <p id="remainingQuestions">30</p>
+          </div>
+        </div>
+      </section>
+
+      <!--==========================================
+        SUBJECT CONTROLS
+    ===========================================-->
+
+      <section class="card">
+        <div class="navigation">
+          <button id="backSubjectsBtn">
+            <i class="fa-solid fa-table"></i>
+
+            Subject Selection
+          </button>
+
+          <button id="submitSubjectBtn">
+            <i class="fa-solid fa-circle-check"></i>
+
+            Submit Subject
+          </button>
+        </div>
+      </section>
+
+      <!--==========================================
+        QUESTION NAVIGATOR
+        (Part 3 continues here)
+    ===========================================-->
+        <!--==========================================
+        QUESTION NAVIGATOR
+    ===========================================-->
+
+    <section class="card">
+
+        <h2>
+
+            Question Navigator
+
+        </h2>
+
+        <p>
+
+            Click any question number to jump directly to that question.
+
+        </p>
+
+        <div
+            class="navigator"
+            id="questionNavigator">
+
+            <!--
+                Buttons 1–30 will be generated
+                dynamically by quiz.js
+            -->
+
+        </div>
+
+    </section>
+
+
+
+    <!--==========================================
+        NAVIGATOR LEGEND
+    ===========================================-->
+
+    <section class="card">
+
+        <h2>
+
+            Legend
+
+        </h2>
+
+        <div class="legend">
+
+            <div class="legend-item">
+
+                <span class="legend-box current"></span>
+
+                Current Question
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-box answered"></span>
+
+                Answered
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-box review"></span>
+
+                Marked for Review
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-box unanswered"></span>
+
+                Not Answered
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!--==========================================
+        LOADING OVERLAY
+    ===========================================-->
+
+    <div
+        id="loadingOverlay"
+        class="loading-overlay">
+
+        <div class="loader"></div>
+
+        <p>
+
+            Loading questions...
+
+        </p>
+
+    </div>
+
+
+
+    <!--==========================================
+        SUBMIT SUBJECT MODAL
+    ===========================================-->
+
+    <div
+        id="submitModal"
+        class="modal">
+
+        <div class="modal-content">
+
+            <h2>
+
+                Submit Subject?
+
+            </h2>
+
+            <p>
+
+                You are about to submit this subject.
+
+            </p>
+
+            <p>
+
+                You will no longer be able to answer or edit
+                questions in this subject after submission.
+
+            </p>
+
+            <p>
+
+                Are you sure you want to continue?
+
+            </p>
+
+            <div class="navigation">
+
+                <button
+                    id="cancelSubmitBtn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    id="confirmSubmitBtn">
+
+                    Submit Subject
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!--==========================================
+        TOAST NOTIFICATION
+    ===========================================-->
+
+    <div
+        id="toast"
+        class="toast">
+
+        Action completed successfully.
+
+    </div>
+
+
+
+    <!--==========================================
+        AUTO SAVE INDICATOR
+    ===========================================-->
+
+    <div
+        id="autosaveIndicator"
+        class="autosave">
+
+        <i class="fa-solid fa-cloud-arrow-up"></i>
+
+        Auto Saving...
+
+    </div>
+
+
+
+    <!--==========================================
+        FOOTER
+    ===========================================-->
+
+    <footer>
+
+        <p>
+
+            © 2026 OHCDT Programming Test
+
+        </p>
+
+        <p>
+
+            Computer Based Testing System
+
+        </p>
+
+    </footer>
+
+</div>
+
+
+
+<!--==========================================
+    JAVASCRIPT FILES
+===========================================-->
+
+<script src="js/storage.js"></script>
+
+<script src="js/timer.js"></script>
+
+<script src="js/quiz.js"></script>
+
+</body>
+</html>
+    </div>
+  </body>
+</html>

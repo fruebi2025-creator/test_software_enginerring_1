@@ -1,0 +1,1450 @@
+{
+  "html": [
+    {
+      "id": 1,
+      "question": "What does HTML stand for?",
+      "options": {
+        "A": "Hyper Text Markup Language",
+        "B": "High Text Machine Language",
+        "C": "Hyper Transfer Markup Language",
+        "D": "Home Tool Markup Language"
+      },
+      "answer": "A",
+      "explanation": "HTML stands for Hyper Text Markup Language."
+    },
+    {
+      "id": 2,
+      "question": "Which tag is used to create the root element of an HTML document?",
+      "options": {
+        "A": "<body>",
+        "B": "<head>",
+        "C": "<html>",
+        "D": "<title>"
+      },
+      "answer": "C",
+      "explanation": "The <html> tag is the root element that contains the entire HTML document."
+    },
+    {
+      "id": 3,
+      "question": "Which HTML tag contains information about the webpage that is not displayed directly?",
+      "options": {
+        "A": "<body>",
+        "B": "<head>",
+        "C": "<footer>",
+        "D": "<section>"
+      },
+      "answer": "B",
+      "explanation": "The <head> element contains metadata such as the title and links to stylesheets."
+    },
+    {
+      "id": 4,
+      "question": "Which tag is used to define the title of a webpage?",
+      "options": {
+        "A": "<meta>",
+        "B": "<header>",
+        "C": "<title>",
+        "D": "<caption>"
+      },
+      "answer": "C",
+      "explanation": "The <title> tag specifies the title shown on the browser tab."
+    },
+    {
+      "id": 5,
+      "question": "Which HTML element displays the visible content of a webpage?",
+      "options": {
+        "A": "<body>",
+        "B": "<head>",
+        "C": "<html>",
+        "D": "<script>"
+      },
+      "answer": "A",
+      "explanation": "The <body> element contains all visible webpage content."
+    },
+    {
+      "id": 6,
+      "question": "Which tag is used for the largest heading?",
+      "options": {
+        "A": "<heading>",
+        "B": "<h6>",
+        "C": "<h3>",
+        "D": "<h1>"
+      },
+      "answer": "D",
+      "explanation": "<h1> represents the largest heading level."
+    },
+    {
+      "id": 7,
+      "question": "Which HTML tag is used to create a paragraph?",
+      "options": {
+        "A": "<text>",
+        "B": "<paragraph>",
+        "C": "<p>",
+        "D": "<span>"
+      },
+      "answer": "C",
+      "explanation": "The <p> tag defines a paragraph."
+    },
+    {
+      "id": 8,
+      "question": "Which tag inserts a line break?",
+      "options": {
+        "A": "<lb>",
+        "B": "<break>",
+        "C": "<newline>",
+        "D": "<br>"
+      },
+      "answer": "D",
+      "explanation": "The <br> tag inserts a single line break."
+    },
+    {
+      "id": 9,
+      "question": "Which HTML tag creates a hyperlink?",
+      "options": {
+        "A": "<link>",
+        "B": "<a>",
+        "C": "<href>",
+        "D": "<url>"
+      },
+      "answer": "B",
+      "explanation": "The <a> (anchor) tag creates hyperlinks."
+    },
+    {
+      "id": 10,
+      "question": "Which attribute specifies the destination of a hyperlink?",
+      "options": {
+        "A": "src",
+        "B": "link",
+        "C": "href",
+        "D": "path"
+      },
+      "answer": "C",
+      "explanation": "The href attribute specifies the URL of the link."
+    },
+    {
+      "id": 11,
+      "question": "Which tag is used to display an image?",
+      "options": {
+        "A": "<picture>",
+        "B": "<img>",
+        "C": "<image>",
+        "D": "<photo>"
+      },
+      "answer": "B",
+      "explanation": "The <img> tag is used to display images."
+    },
+    {
+      "id": 12,
+      "question": "Which attribute specifies the location of an image?",
+      "options": {
+        "A": "href",
+        "B": "src",
+        "C": "alt",
+        "D": "link"
+      },
+      "answer": "B",
+      "explanation": "The src attribute specifies the image source."
+    },
+    {
+      "id": 13,
+      "question": "Which attribute provides alternative text for an image?",
+      "options": {
+        "A": "title",
+        "B": "description",
+        "C": "alt",
+        "D": "text"
+      },
+      "answer": "C",
+      "explanation": "The alt attribute provides descriptive text if the image cannot be displayed."
+    },
+    {
+      "id": 14,
+      "question": "Which tag creates an unordered list?",
+      "options": {
+        "A": "<ol>",
+        "B": "<ul>",
+        "C": "<li>",
+        "D": "<list>"
+      },
+      "answer": "B",
+      "explanation": "The <ul> tag creates a bulleted list."
+    },
+    {
+      "id": 15,
+      "question": "Which tag creates an ordered list?",
+      "options": {
+        "A": "<ul>",
+        "B": "<list>",
+        "C": "<ol>",
+        "D": "<li>"
+      },
+      "answer": "C",
+      "explanation": "The <ol> tag creates a numbered list."
+    },
+    {
+      "id": 16,
+      "question": "Which tag defines a list item?",
+      "options": {
+        "A": "<item>",
+        "B": "<li>",
+        "C": "<listitem>",
+        "D": "<point>"
+      },
+      "answer": "B",
+      "explanation": "The <li> tag defines an item within a list."
+    },
+    {
+      "id": 17,
+      "question": "Which HTML tag is used to create a table?",
+      "options": {
+        "A": "<tb>",
+        "B": "<table>",
+        "C": "<grid>",
+        "D": "<tab>"
+      },
+      "answer": "B",
+      "explanation": "The <table> tag defines a table."
+    },
+    {
+      "id": 18,
+      "question": "Which tag creates a table row?",
+      "options": {
+        "A": "<td>",
+        "B": "<th>",
+        "C": "<tr>",
+        "D": "<row>"
+      },
+      "answer": "C",
+      "explanation": "The <tr> tag defines a table row."
+    },
+    {
+      "id": 19,
+      "question": "Which tag defines a table cell?",
+      "options": {
+        "A": "<td>",
+        "B": "<tc>",
+        "C": "<th>",
+        "D": "<cell>"
+      },
+      "answer": "A",
+      "explanation": "The <td> tag defines a standard table cell."
+    },
+    {
+      "id": 20,
+      "question": "Which tag defines a table header cell?",
+      "options": {
+        "A": "<header>",
+        "B": "<thead>",
+        "C": "<th>",
+        "D": "<caption>"
+      },
+      "answer": "C",
+      "explanation": "The <th> tag defines a header cell in a table."
+    },
+    {
+      "id": 21,
+      "question": "Which HTML tag is used to create a form?",
+      "options": {
+        "A": "<input>",
+        "B": "<form>",
+        "C": "<fieldset>",
+        "D": "<label>"
+      },
+      "answer": "B",
+      "explanation": "The <form> tag creates a form for user input."
+    },
+    {
+      "id": 22,
+      "question": "Which tag creates a text input field?",
+      "options": {
+        "A": "<textbox>",
+        "B": "<text>",
+        "C": "<input>",
+        "D": "<field>"
+      },
+      "answer": "C",
+      "explanation": "The <input> tag creates various types of input fields."
+    },
+    {
+      "id": 23,
+      "question": "Which attribute specifies the type of an input field?",
+      "options": {
+        "A": "kind",
+        "B": "style",
+        "C": "type",
+        "D": "input"
+      },
+      "answer": "C",
+      "explanation": "The type attribute specifies the input type."
+    },
+    {
+      "id": 24,
+      "question": "Which input type hides the characters entered by the user?",
+      "options": {
+        "A": "hidden",
+        "B": "password",
+        "C": "secret",
+        "D": "text"
+      },
+      "answer": "B",
+      "explanation": "The password input type masks user input."
+    },
+    {
+      "id": 25,
+      "question": "Which HTML5 element represents navigation links?",
+      "options": {
+        "A": "<menu>",
+        "B": "<nav>",
+        "C": "<navigation>",
+        "D": "<aside>"
+      },
+      "answer": "B",
+      "explanation": "The <nav> element defines navigation links."
+    },
+    {
+      "id": 26,
+      "question": "Which HTML5 element is commonly used for the main content of a webpage?",
+      "options": {
+        "A": "<main>",
+        "B": "<content>",
+        "C": "<section>",
+        "D": "<body>"
+      },
+      "answer": "A",
+      "explanation": "The <main> element contains the primary content of a document."
+    },
+    {
+      "id": 27,
+      "question": "Which HTML tag is used to embed audio?",
+      "options": {
+        "A": "<music>",
+        "B": "<sound>",
+        "C": "<audio>",
+        "D": "<media>"
+      },
+      "answer": "C",
+      "explanation": "The <audio> tag embeds audio files."
+    },
+    {
+      "id": 28,
+      "question": "Which HTML tag is used to embed a video?",
+      "options": {
+        "A": "<movie>",
+        "B": "<video>",
+        "C": "<media>",
+        "D": "<film>"
+      },
+      "answer": "B",
+      "explanation": "The <video> tag embeds video files."
+    },
+    {
+      "id": 29,
+      "question": "Which attribute gives an element a unique identifier?",
+      "options": {
+        "A": "class",
+        "B": "name",
+        "C": "id",
+        "D": "value"
+      },
+      "answer": "C",
+      "explanation": "The id attribute uniquely identifies an HTML element."
+    },
+    {
+      "id": 30,
+      "question": "Which attribute is used to assign one or more CSS classes to an HTML element?",
+      "options": {
+        "A": "style",
+        "B": "class",
+        "C": "css",
+        "D": "font"
+      },
+      "answer": "B",
+      "explanation": "The class attribute assigns one or more CSS classes to an element."
+    }
+  ],
+  "css": [
+    {
+      "id": 1,
+      "question": "What does CSS stand for?",
+      "options": {
+        "A": "Creative Style Sheets",
+        "B": "Computer Style Sheets",
+        "C": "Cascading Style Sheets",
+        "D": "Colorful Style Sheets"
+      },
+      "answer": "C",
+      "explanation": "CSS stands for Cascading Style Sheets and is used to style HTML documents."
+    },
+    {
+      "id": 2,
+      "question": "What is the main purpose of CSS?",
+      "options": {
+        "A": "To create databases",
+        "B": "To style and format web pages",
+        "C": "To write server-side programs",
+        "D": "To manage files"
+      },
+      "answer": "B",
+      "explanation": "CSS controls the appearance and layout of web pages."
+    },
+    {
+      "id": 3,
+      "question": "Which HTML tag is used to link an external CSS file?",
+      "options": {
+        "A": "<style>",
+        "B": "<script>",
+        "C": "<css>",
+        "D": "<link>"
+      },
+      "answer": "D",
+      "explanation": "The <link> tag is used inside the <head> section to connect an external CSS file."
+    },
+    {
+      "id": 4,
+      "question": "Which CSS property changes the text color?",
+      "options": {
+        "A": "background-color",
+        "B": "font-color",
+        "C": "color",
+        "D": "text-style"
+      },
+      "answer": "C",
+      "explanation": "The color property changes the color of text."
+    },
+    {
+      "id": 5,
+      "question": "Which CSS property changes the background color of an element?",
+      "options": {
+        "A": "background-color",
+        "B": "color",
+        "C": "bgcolor",
+        "D": "background-style"
+      },
+      "answer": "A",
+      "explanation": "The background-color property sets an element's background color."
+    },
+    {
+      "id": 6,
+      "question": "Which symbol is used to select an element by its ID in CSS?",
+      "options": {
+        "A": ".",
+        "B": "#",
+        "C": "*",
+        "D": "&"
+      },
+      "answer": "B",
+      "explanation": "The # symbol selects an element using its id attribute."
+    },
+    {
+      "id": 7,
+      "question": "Which symbol is used to select elements by their class in CSS?",
+      "options": {
+        "A": "#",
+        "B": "*",
+        "C": ".",
+        "D": "@"
+      },
+      "answer": "C",
+      "explanation": "The period (.) is used to select elements by class."
+    },
+    {
+      "id": 8,
+      "question": "Which selector targets all paragraph elements?",
+      "options": {
+        "A": "#p",
+        "B": ".p",
+        "C": "paragraph",
+        "D": "p"
+      },
+      "answer": "D",
+      "explanation": "The element selector 'p' targets all paragraph elements."
+    },
+    {
+      "id": 9,
+      "question": "Which CSS property changes the size of text?",
+      "options": {
+        "A": "text-size",
+        "B": "font-size",
+        "C": "size",
+        "D": "font-style"
+      },
+      "answer": "B",
+      "explanation": "The font-size property controls the size of text."
+    },
+    {
+      "id": 10,
+      "question": "Which CSS property makes text bold?",
+      "options": {
+        "A": "font-style",
+        "B": "text-weight",
+        "C": "font-weight",
+        "D": "bold"
+      },
+      "answer": "C",
+      "explanation": "The font-weight property controls the thickness of text."
+    },
+    {
+      "id": 11,
+      "question": "Which CSS property changes the font type?",
+      "options": {
+        "A": "font-family",
+        "B": "font-style",
+        "C": "text-family",
+        "D": "font-name"
+      },
+      "answer": "A",
+      "explanation": "The font-family property specifies the font to be used."
+    },
+    {
+      "id": 12,
+      "question": "Which CSS property centers text horizontally?",
+      "options": {
+        "A": "align",
+        "B": "text-align",
+        "C": "font-align",
+        "D": "center"
+      },
+      "answer": "B",
+      "explanation": "The text-align property aligns text horizontally."
+    },
+    {
+      "id": 13,
+      "question": "Which value of the text-align property centers text?",
+      "options": {
+        "A": "middle",
+        "B": "justify",
+        "C": "center",
+        "D": "align-center"
+      },
+      "answer": "C",
+      "explanation": "The value 'center' centers text horizontally."
+    },
+    {
+      "id": 14,
+      "question": "Which CSS property adds space inside an element's border?",
+      "options": {
+        "A": "margin",
+        "B": "spacing",
+        "C": "padding",
+        "D": "border-spacing"
+      },
+      "answer": "C",
+      "explanation": "Padding is the space between an element's content and its border."
+    },
+    {
+      "id": 15,
+      "question": "Which CSS property adds space outside an element's border?",
+      "options": {
+        "A": "padding",
+        "B": "margin",
+        "C": "spacing",
+        "D": "border"
+      },
+      "answer": "B",
+      "explanation": "Margin creates space outside an element's border."
+    },
+    {
+      "id": 16,
+      "question": "Which CSS property is used to add a border around an element?",
+      "options": {
+        "A": "outline",
+        "B": "border",
+        "C": "frame",
+        "D": "box"
+      },
+      "answer": "B",
+      "explanation": "The border property adds a border around an HTML element."
+    },
+    {
+      "id": 17,
+      "question": "Which CSS property controls the width of a border?",
+      "options": {
+        "A": "border-width",
+        "B": "border-size",
+        "C": "line-width",
+        "D": "width"
+      },
+      "answer": "A",
+      "explanation": "The border-width property specifies the thickness of an element's border."
+    },
+    {
+      "id": 18,
+      "question": "Which CSS property specifies the style of a border?",
+      "options": {
+        "A": "border-type",
+        "B": "border-style",
+        "C": "line-style",
+        "D": "outline-style"
+      },
+      "answer": "B",
+      "explanation": "The border-style property defines whether the border is solid, dashed, dotted, and so on."
+    },
+    {
+      "id": 19,
+      "question": "Which CSS property rounds the corners of an element?",
+      "options": {
+        "A": "corner-radius",
+        "B": "border-round",
+        "C": "border-radius",
+        "D": "radius"
+      },
+      "answer": "C",
+      "explanation": "The border-radius property creates rounded corners."
+    },
+    {
+      "id": 20,
+      "question": "Which CSS property controls how an element is displayed?",
+      "options": {
+        "A": "position",
+        "B": "display",
+        "C": "visibility",
+        "D": "layout"
+      },
+      "answer": "B",
+      "explanation": "The display property determines how an element is rendered on the page."
+    },
+    {
+      "id": 21,
+      "question": "Which value of the display property makes an element invisible and removes it from the page layout?",
+      "options": {
+        "A": "hidden",
+        "B": "none",
+        "C": "invisible",
+        "D": "collapse"
+      },
+      "answer": "B",
+      "explanation": "display: none hides the element and removes it from the document layout."
+    },
+    {
+      "id": 22,
+      "question": "Which CSS property specifies the position of an element?",
+      "options": {
+        "A": "location",
+        "B": "display",
+        "C": "position",
+        "D": "align"
+      },
+      "answer": "C",
+      "explanation": "The position property specifies how an element is positioned on a webpage."
+    },
+    {
+      "id": 23,
+      "question": "Which CSS position value places an element relative to its normal position?",
+      "options": {
+        "A": "absolute",
+        "B": "fixed",
+        "C": "relative",
+        "D": "sticky"
+      },
+      "answer": "C",
+      "explanation": "position: relative positions an element relative to where it would normally appear."
+    },
+    {
+      "id": 24,
+      "question": "Which CSS property is used to create a flexible layout?",
+      "options": {
+        "A": "grid",
+        "B": "flex",
+        "C": "display",
+        "D": "layout"
+      },
+      "answer": "B",
+      "explanation": "The flex value is used with display (display: flex) to create a flexible layout."
+    },
+    {
+      "id": 25,
+      "question": "Which CSS declaration enables Flexbox on a container?",
+      "options": {
+        "A": "flex: on;",
+        "B": "display: flex;",
+        "C": "layout: flex;",
+        "D": "position: flex;"
+      },
+      "answer": "B",
+      "explanation": "Using display: flex turns an element into a flex container."
+    },
+    {
+      "id": 26,
+      "question": "Which CSS declaration enables Grid Layout on a container?",
+      "options": {
+        "A": "layout: grid;",
+        "B": "grid: on;",
+        "C": "display: grid;",
+        "D": "position: grid;"
+      },
+      "answer": "C",
+      "explanation": "Using display: grid creates a CSS Grid container."
+    },
+    {
+      "id": 27,
+      "question": "Which CSS feature helps webpages adapt to different screen sizes?",
+      "options": {
+        "A": "Animations",
+        "B": "Media Queries",
+        "C": "Gradients",
+        "D": "Transforms"
+      },
+      "answer": "B",
+      "explanation": "Media queries are used to create responsive web designs."
+    },
+    {
+      "id": 28,
+      "question": "Which CSS rule begins a media query?",
+      "options": {
+        "A": "@screen",
+        "B": "@responsive",
+        "C": "@media",
+        "D": "@display"
+      },
+      "answer": "C",
+      "explanation": "The @media rule is used to define media queries."
+    },
+    {
+      "id": 29,
+      "question": "Which unit is commonly used in media queries to specify screen width?",
+      "options": {
+        "A": "kg",
+        "B": "px",
+        "C": "cm3",
+        "D": "ms"
+      },
+      "answer": "B",
+      "explanation": "Pixels (px) are commonly used to define breakpoints in media queries."
+    },
+    {
+      "id": 30,
+      "question": "Why is CSS important in web development?",
+      "options": {
+        "A": "It stores website databases.",
+        "B": "It creates operating systems.",
+        "C": "It controls the appearance, layout, and responsiveness of web pages.",
+        "D": "It replaces HTML completely."
+      },
+      "answer": "C",
+      "explanation": "CSS styles HTML content, improves visual presentation, and helps create responsive websites."
+    }
+  ],
+  "javascript": [
+    {
+      "id": 1,
+      "question": "What is JavaScript primarily used for?",
+      "options": {
+        "A": "Styling web pages",
+        "B": "Adding interactivity to web pages",
+        "C": "Creating database tables",
+        "D": "Designing computer hardware"
+      },
+      "answer": "B",
+      "explanation": "JavaScript is used to make web pages interactive and dynamic."
+    },
+    {
+      "id": 2,
+      "question": "Which HTML tag is commonly used to include JavaScript code?",
+      "options": {
+        "A": "<javascript>",
+        "B": "<script>",
+        "C": "<js>",
+        "D": "<code>"
+      },
+      "answer": "B",
+      "explanation": "The <script> tag is used to include JavaScript in an HTML document."
+    },
+    {
+      "id": 3,
+      "question": "Which keyword is used to declare a variable in modern JavaScript?",
+      "options": {
+        "A": "int",
+        "B": "let",
+        "C": "string",
+        "D": "dim"
+      },
+      "answer": "B",
+      "explanation": "The 'let' keyword is commonly used to declare variables in modern JavaScript."
+    },
+    {
+      "id": 4,
+      "question": "Which keyword declares a constant value that cannot be reassigned?",
+      "options": {
+        "A": "let",
+        "B": "var",
+        "C": "const",
+        "D": "static"
+      },
+      "answer": "C",
+      "explanation": "The 'const' keyword declares variables whose values cannot be reassigned."
+    },
+    {
+      "id": 5,
+      "question": "Which keyword was traditionally used to declare variables before 'let' and 'const'?",
+      "options": {
+        "A": "var",
+        "B": "int",
+        "C": "define",
+        "D": "new"
+      },
+      "answer": "A",
+      "explanation": "The 'var' keyword was the original way to declare variables in JavaScript."
+    },
+    {
+      "id": 6,
+      "question": "Which of the following is a JavaScript string value?",
+      "options": {
+        "A": "25",
+        "B": "\"Hello\"",
+        "C": "true",
+        "D": "null"
+      },
+      "answer": "B",
+      "explanation": "A string is text enclosed in quotation marks."
+    },
+    {
+      "id": 7,
+      "question": "Which of the following is a Boolean value?",
+      "options": {
+        "A": "\"true\"",
+        "B": "1",
+        "C": "false",
+        "D": "\"false\""
+      },
+      "answer": "C",
+      "explanation": "Boolean values are either true or false without quotation marks."
+    },
+    {
+      "id": 8,
+      "question": "Which operator is used for addition in JavaScript?",
+      "options": {
+        "A": "*",
+        "B": "-",
+        "C": "+",
+        "D": "/"
+      },
+      "answer": "C",
+      "explanation": "The plus (+) operator performs addition."
+    },
+    {
+      "id": 9,
+      "question": "Which function displays a message in a pop-up dialog box?",
+      "options": {
+        "A": "prompt()",
+        "B": "confirm()",
+        "C": "alert()",
+        "D": "print()"
+      },
+      "answer": "C",
+      "explanation": "The alert() function displays a message in a pop-up box."
+    },
+    {
+      "id": 10,
+      "question": "Which function allows a user to enter information?",
+      "options": {
+        "A": "alert()",
+        "B": "prompt()",
+        "C": "console()",
+        "D": "write()"
+      },
+      "answer": "B",
+      "explanation": "The prompt() function displays an input dialog box for the user."
+    },
+    {
+      "id": 11,
+      "question": "Which statement is used to make decisions in JavaScript?",
+      "options": {
+        "A": "switch",
+        "B": "if",
+        "C": "loop",
+        "D": "break"
+      },
+      "answer": "B",
+      "explanation": "The if statement executes code based on a condition."
+    },
+    {
+      "id": 12,
+      "question": "Which loop repeats a block of code while a condition is true?",
+      "options": {
+        "A": "while",
+        "B": "select",
+        "C": "case",
+        "D": "goto"
+      },
+      "answer": "A",
+      "explanation": "The while loop continues executing as long as its condition remains true."
+    },
+    {
+      "id": 13,
+      "question": "Which loop is commonly used when the number of repetitions is known?",
+      "options": {
+        "A": "repeat",
+        "B": "foreach",
+        "C": "for",
+        "D": "loop"
+      },
+      "answer": "C",
+      "explanation": "The for loop is ideal when the number of iterations is known."
+    },
+    {
+      "id": 14,
+      "question": "What is the main purpose of a function in JavaScript?",
+      "options": {
+        "A": "To store images",
+        "B": "To group reusable code",
+        "C": "To create HTML pages",
+        "D": "To style web pages"
+      },
+      "answer": "B",
+      "explanation": "Functions allow code to be written once and reused whenever needed."
+    },
+    {
+      "id": 15,
+      "question": "Which keyword is used to define a function in JavaScript?",
+      "options": {
+        "A": "method",
+        "B": "procedure",
+        "C": "function",
+        "D": "define"
+      },
+      "answer": "C",
+      "explanation": "The 'function' keyword is used to declare a function in JavaScript."
+    },
+    {
+      "id": 16,
+      "question": "Which JavaScript data structure stores multiple values in a single variable?",
+      "options": {
+        "A": "String",
+        "B": "Array",
+        "C": "Number",
+        "D": "Boolean"
+      },
+      "answer": "B",
+      "explanation": "An array stores multiple values in a single variable."
+    },
+    {
+      "id": 17,
+      "question": "Which symbol is used to create an array in JavaScript?",
+      "options": {
+        "A": "()",
+        "B": "{}",
+        "C": "[]",
+        "D": "<>"
+      },
+      "answer": "C",
+      "explanation": "Square brackets ([]) are used to create arrays."
+    },
+    {
+      "id": 18,
+      "question": "How do you access the first element of an array named colors?",
+      "options": {
+        "A": "colors(1)",
+        "B": "colors[1]",
+        "C": "colors[0]",
+        "D": "colors.first()"
+      },
+      "answer": "C",
+      "explanation": "JavaScript arrays use zero-based indexing, so the first element is at index 0."
+    },
+    {
+      "id": 19,
+      "question": "Which JavaScript object is commonly used to store related data as key-value pairs?",
+      "options": {
+        "A": "Array",
+        "B": "Object",
+        "C": "String",
+        "D": "Number"
+      },
+      "answer": "B",
+      "explanation": "Objects store data as key-value pairs."
+    },
+    {
+      "id": 20,
+      "question": "Which method returns the length of a string?",
+      "options": {
+        "A": "size()",
+        "B": "count()",
+        "C": "length",
+        "D": "len()"
+      },
+      "answer": "C",
+      "explanation": "The length property returns the number of characters in a string."
+    },
+    {
+      "id": 21,
+      "question": "Which method converts a string to uppercase?",
+      "options": {
+        "A": "toUpperCase()",
+        "B": "upper()",
+        "C": "capitalize()",
+        "D": "toCaps()"
+      },
+      "answer": "A",
+      "explanation": "The toUpperCase() method converts all letters in a string to uppercase."
+    },
+    {
+      "id": 22,
+      "question": "Which JavaScript object provides mathematical functions?",
+      "options": {
+        "A": "Calc",
+        "B": "Number",
+        "C": "Math",
+        "D": "Arithmetic"
+      },
+      "answer": "C",
+      "explanation": "The Math object provides mathematical constants and functions."
+    },
+    {
+      "id": 23,
+      "question": "Which Math method rounds a number to the nearest whole number?",
+      "options": {
+        "A": "Math.ceil()",
+        "B": "Math.floor()",
+        "C": "Math.round()",
+        "D": "Math.random()"
+      },
+      "answer": "C",
+      "explanation": "Math.round() rounds a number to the nearest integer."
+    },
+    {
+      "id": 24,
+      "question": "What does DOM stand for?",
+      "options": {
+        "A": "Document Object Model",
+        "B": "Data Object Manager",
+        "C": "Document Order Method",
+        "D": "Display Object Model"
+      },
+      "answer": "A",
+      "explanation": "DOM stands for Document Object Model, which represents the structure of an HTML document."
+    },
+    {
+      "id": 25,
+      "question": "Which method is commonly used to select an HTML element by its ID?",
+      "options": {
+        "A": "getElementById()",
+        "B": "queryClass()",
+        "C": "findElement()",
+        "D": "selectById()"
+      },
+      "answer": "A",
+      "explanation": "getElementById() selects an element using its id attribute."
+    },
+    {
+      "id": 26,
+      "question": "Which event occurs when a user clicks an HTML element?",
+      "options": {
+        "A": "onchange",
+        "B": "onclick",
+        "C": "onload",
+        "D": "onmouseover"
+      },
+      "answer": "B",
+      "explanation": "The onclick event occurs when an element is clicked."
+    },
+    {
+      "id": 27,
+      "question": "Which event occurs when a webpage finishes loading?",
+      "options": {
+        "A": "onload",
+        "B": "onclick",
+        "C": "onkeyup",
+        "D": "onsubmit"
+      },
+      "answer": "A",
+      "explanation": "The onload event is triggered when the page has finished loading."
+    },
+    {
+      "id": 28,
+      "question": "Which tool is commonly used to view JavaScript errors in a web browser?",
+      "options": {
+        "A": "Task Manager",
+        "B": "Browser Developer Console",
+        "C": "Paint",
+        "D": "Calculator"
+      },
+      "answer": "B",
+      "explanation": "The browser's Developer Console displays JavaScript errors and debugging information."
+    },
+    {
+      "id": 29,
+      "question": "Which statement prints information to the browser's developer console?",
+      "options": {
+        "A": "print()",
+        "B": "document.write()",
+        "C": "console.log()",
+        "D": "alert()"
+      },
+      "answer": "C",
+      "explanation": "console.log() outputs information to the browser console for debugging."
+    },
+    {
+      "id": 30,
+      "question": "Why is JavaScript important in web development?",
+      "options": {
+        "A": "It replaces HTML completely.",
+        "B": "It adds interactivity and dynamic behavior to web pages.",
+        "C": "It is only used to style web pages.",
+        "D": "It can only be used to create databases."
+      },
+      "answer": "B",
+      "explanation": "JavaScript makes websites interactive by responding to user actions and updating content dynamically."
+    }
+  ],
+  "java": [
+    {
+      "id": 1,
+      "question": "What is Java?",
+      "options": {
+        "A": "A database management system",
+        "B": "A programming language",
+        "C": "A web browser",
+        "D": "An operating system"
+      },
+      "answer": "B",
+      "explanation": "Java is a high-level, object-oriented programming language."
+    },
+    {
+      "id": 2,
+      "question": "Who developed Java?",
+      "options": {
+        "A": "Microsoft",
+        "B": "Apple",
+        "C": "Sun Microsystems",
+        "D": "Google"
+      },
+      "answer": "C",
+      "explanation": "Java was originally developed by Sun Microsystems in 1995."
+    },
+    {
+      "id": 3,
+      "question": "Which keyword is used to define a class in Java?",
+      "options": {
+        "A": "object",
+        "B": "define",
+        "C": "class",
+        "D": "create"
+      },
+      "answer": "C",
+      "explanation": "The class keyword is used to declare a class in Java."
+    },
+    {
+      "id": 4,
+      "question": "Which method is the entry point of every Java application?",
+      "options": {
+        "A": "start()",
+        "B": "main()",
+        "C": "run()",
+        "D": "execute()"
+      },
+      "answer": "B",
+      "explanation": "The main() method is where program execution begins."
+    },
+    {
+      "id": 5,
+      "question": "Which keyword is used to declare a variable in Java?",
+      "options": {
+        "A": "let",
+        "B": "var",
+        "C": "A data type such as int",
+        "D": "dim"
+      },
+      "answer": "C",
+      "explanation": "Variables in Java are declared using a data type such as int, double, or String."
+    },
+    {
+      "id": 6,
+      "question": "Which of the following is an integer data type in Java?",
+      "options": {
+        "A": "String",
+        "B": "boolean",
+        "C": "int",
+        "D": "char[]"
+      },
+      "answer": "C",
+      "explanation": "The int data type stores whole numbers."
+    },
+    {
+      "id": 7,
+      "question": "Which data type is used to store text in Java?",
+      "options": {
+        "A": "String",
+        "B": "char",
+        "C": "boolean",
+        "D": "double"
+      },
+      "answer": "A",
+      "explanation": "The String class is used to store sequences of characters."
+    },
+    {
+      "id": 8,
+      "question": "Which data type stores true or false values?",
+      "options": {
+        "A": "int",
+        "B": "boolean",
+        "C": "float",
+        "D": "String"
+      },
+      "answer": "B",
+      "explanation": "The boolean data type stores only true or false."
+    },
+    {
+      "id": 9,
+      "question": "Which operator is used for addition in Java?",
+      "options": {
+        "A": "*",
+        "B": "-",
+        "C": "+",
+        "D": "/"
+      },
+      "answer": "C",
+      "explanation": "The plus (+) operator performs addition."
+    },
+    {
+      "id": 10,
+      "question": "Which package contains the Scanner class?",
+      "options": {
+        "A": "java.io",
+        "B": "java.util",
+        "C": "java.awt",
+        "D": "java.net"
+      },
+      "answer": "B",
+      "explanation": "The Scanner class is part of the java.util package."
+    },
+    {
+      "id": 11,
+      "question": "Which class is commonly used to receive keyboard input from the user?",
+      "options": {
+        "A": "System",
+        "B": "Console",
+        "C": "Scanner",
+        "D": "Input"
+      },
+      "answer": "C",
+      "explanation": "The Scanner class is commonly used to read user input."
+    },
+    {
+      "id": 12,
+      "question": "Which statement is used to display output on the console?",
+      "options": {
+        "A": "Console.print()",
+        "B": "System.out.println()",
+        "C": "print()",
+        "D": "echo()"
+      },
+      "answer": "B",
+      "explanation": "System.out.println() prints text followed by a new line."
+    },
+    {
+      "id": 13,
+      "question": "Which statement is used to make decisions in Java?",
+      "options": {
+        "A": "loop",
+        "B": "repeat",
+        "C": "if",
+        "D": "goto"
+      },
+      "answer": "C",
+      "explanation": "The if statement executes code based on a condition."
+    },
+    {
+      "id": 14,
+      "question": "Which keyword provides an alternative block when an if condition is false?",
+      "options": {
+        "A": "otherwise",
+        "B": "default",
+        "C": "else",
+        "D": "switch"
+      },
+      "answer": "C",
+      "explanation": "The else keyword specifies code to run when the if condition is false."
+    },
+    {
+      "id": 15,
+      "question": "Which loop is commonly used when the number of repetitions is known?",
+      "options": {
+        "A": "while",
+        "B": "repeat",
+        "C": "for",
+        "D": "foreach"
+      },
+      "answer": "C",
+      "explanation": "The for loop is commonly used when the number of iterations is known in advance."
+    },
+    {
+      "id": 16,
+      "question": "Which loop continues executing as long as its condition is true?",
+      "options": {
+        "A": "for",
+        "B": "while",
+        "C": "switch",
+        "D": "if"
+      },
+      "answer": "B",
+      "explanation": "The while loop repeats a block of code as long as the specified condition remains true."
+    },
+    {
+      "id": 17,
+      "question": "What is a method in Java?",
+      "options": {
+        "A": "A type of variable",
+        "B": "A block of reusable code",
+        "C": "A Java package",
+        "D": "A compiler"
+      },
+      "answer": "B",
+      "explanation": "A method is a block of code that performs a specific task and can be called whenever needed."
+    },
+    {
+      "id": 18,
+      "question": "Which keyword is used to define a method that does not return a value?",
+      "options": {
+        "A": "null",
+        "B": "void",
+        "C": "empty",
+        "D": "return"
+      },
+      "answer": "B",
+      "explanation": "The void keyword indicates that a method does not return any value."
+    },
+    {
+      "id": 19,
+      "question": "Which symbol is used to create an array in Java?",
+      "options": {
+        "A": "()",
+        "B": "{}",
+        "C": "[]",
+        "D": "<>"
+      },
+      "answer": "C",
+      "explanation": "Square brackets ([]) are used when declaring and creating arrays in Java."
+    },
+    {
+      "id": 20,
+      "question": "What is the index of the first element in a Java array?",
+      "options": {
+        "A": "1",
+        "B": "-1",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "Java arrays use zero-based indexing, so the first element is at index 0."
+    },
+    {
+      "id": 21,
+      "question": "What is an object in Java?",
+      "options": {
+        "A": "A package",
+        "B": "An instance of a class",
+        "C": "A method",
+        "D": "A compiler"
+      },
+      "answer": "B",
+      "explanation": "An object is an instance created from a class."
+    },
+    {
+      "id": 22,
+      "question": "What is a constructor in Java?",
+      "options": {
+        "A": "A loop",
+        "B": "A special method used to initialize objects",
+        "C": "A package",
+        "D": "A data type"
+      },
+      "answer": "B",
+      "explanation": "A constructor is automatically called when an object is created to initialize it."
+    },
+    {
+      "id": 23,
+      "question": "What is the name of a constructor that has no parameters?",
+      "options": {
+        "A": "Default constructor",
+        "B": "Private constructor",
+        "C": "Parameterized constructor",
+        "D": "Main constructor"
+      },
+      "answer": "A",
+      "explanation": "A default constructor is a constructor that does not take any parameters."
+    },
+    {
+      "id": 24,
+      "question": "Which object-oriented programming concept hides data from direct access?",
+      "options": {
+        "A": "Inheritance",
+        "B": "Polymorphism",
+        "C": "Encapsulation",
+        "D": "Abstraction"
+      },
+      "answer": "C",
+      "explanation": "Encapsulation protects data by restricting direct access using access modifiers."
+    },
+    {
+      "id": 25,
+      "question": "Which access modifier allows a class member to be accessed only within the same class?",
+      "options": {
+        "A": "public",
+        "B": "protected",
+        "C": "private",
+        "D": "default"
+      },
+      "answer": "C",
+      "explanation": "The private access modifier restricts access to members within the same class only."
+    },
+    {
+      "id": 26,
+      "question": "Which object-oriented programming concept allows one class to inherit properties from another class?",
+      "options": {
+        "A": "Encapsulation",
+        "B": "Inheritance",
+        "C": "Method Overloading",
+        "D": "Casting"
+      },
+      "answer": "B",
+      "explanation": "Inheritance allows a class to acquire the fields and methods of another class."
+    },
+    {
+      "id": 27,
+      "question": "Which keyword is used to inherit from another class in Java?",
+      "options": {
+        "A": "implements",
+        "B": "inherits",
+        "C": "extends",
+        "D": "super"
+      },
+      "answer": "C",
+      "explanation": "The extends keyword is used to create a subclass from a superclass."
+    },
+    {
+      "id": 28,
+      "question": "What is an exception in Java?",
+      "options": {
+        "A": "A programming language",
+        "B": "An unexpected event that occurs during program execution",
+        "C": "A type of variable",
+        "D": "A package"
+      },
+      "answer": "B",
+      "explanation": "An exception is an event that interrupts the normal flow of a program."
+    },
+    {
+      "id": 29,
+      "question": "Which keyword is used to handle exceptions in Java?",
+      "options": {
+        "A": "catch",
+        "B": "throw",
+        "C": "try",
+        "D": "try-catch"
+      },
+      "answer": "D",
+      "explanation": "Exceptions are typically handled using a try-catch block."
+    },
+    {
+      "id": 30,
+      "question": "Why is Java popular among programmers?",
+      "options": {
+        "A": "It only works on one operating system.",
+        "B": "It is platform-independent, object-oriented, and widely used for application development.",
+        "C": "It is only used to create web pages.",
+        "D": "It cannot be used for mobile applications."
+      },
+      "answer": "B",
+      "explanation": "Java follows the 'Write Once, Run Anywhere' principle and is widely used for desktop, web, and mobile development."
+    }
+  ]
+}
